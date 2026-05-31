@@ -1,17 +1,104 @@
 ---
-
+const movies = [
+  {
+    title: "Avatar",
+    image: "https://via.placeholder.com/300x450",
+    url: "/where-to-watch-avatar"
+  },
+  {
+    title: "Interstellar",
+    image: "https://via.placeholder.com/300x450",
+    url: "/where-to-watch-interstellar"
+  },
+  {
+    title: "John Wick",
+    image: "https://via.placeholder.com/300x450",
+    url: "/where-to-watch-john-wick"
+  }
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html>
+<head>
+<title>Watch Movies</title>
+
+<style>
+body{
+background:#141414;
+color:white;
+font-family:Arial,sans-serif;
+margin:0;
+}
+
+header{
+padding:20px;
+font-size:30px;
+font-weight:bold;
+color:red;
+}
+
+.hero{
+height:400px;
+display:flex;
+align-items:center;
+padding-left:50px;
+background:#222;
+}
+
+.row{
+padding:20px;
+}
+
+.movies{
+display:flex;
+gap:20px;
+overflow-x:auto;
+}
+
+.card{
+width:200px;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.card:hover{
+transform:scale(1.05);
+transition:.3s;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>WATCHMOVIES</header>
+
+<div class="hero">
+<h1>Find Where To Watch Movies Online</h1>
+</div>
+
+<div class="row">
+<h2>Popular Movies</h2>
+
+<div class="movies">
+
+{
+movies.map(movie => (
+<a href={movie.url} style="text-decoration:none;color:white">
+<div class="card">
+<img src={movie.image} alt={movie.title}>
+<h3>{movie.title}</h3>
+</div>
+</a>
+))
+}
+
+</div>
+
+</div>
+
+</body>
 </html>

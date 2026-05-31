@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const movies = await getCollection('movies');
+
+  return movies.map((movie) => ({
+    params: {
+      slug: movie.id
+    },
+    props: {
+      movie
+    }
+  }));
+}
+
+const { movie } = Astro.props;
+const { Content } = await movie.render();
+---
+
+<html>
+<head>
+  <title>{movie.data.title}</title>
+  <meta name="description" content={movie.data.description}>
+</head>
+
+<body style="max-width:900px;margin:auto;padding:20px;font-family:Arial">
+  <h1>{movie.data.title}</h1>
+
+  <Content />
+</body>
+</html>
